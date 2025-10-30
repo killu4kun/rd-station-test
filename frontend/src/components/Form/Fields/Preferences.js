@@ -21,10 +21,18 @@ function Preferences({
 
   return (
     <div className="mb-4">
-      <h2 className="text-lg font-bold mb-2">Preferências:</h2>
-      <ul>
+      <h2 className="text-lg font-bold mb-3 text-gray-800">Preferências</h2>
+      <div className="space-y-2 max-h-64 overflow-y-auto pr-2">
         {preferences.map((preference, index) => (
-          <li key={index} className="mb-2">
+          <div 
+            key={index} 
+            className={`p-2 rounded-lg transition-colors cursor-pointer ${
+              currentPreferences.includes(preference)
+                ? 'bg-blue-50 border-2 border-blue-500'
+                : 'bg-gray-50 border-2 border-transparent hover:bg-blue-50'
+            }`}
+            onClick={() => handlePreferenceChange(preference)}
+          >
             <Checkbox
               value={preference}
               checked={currentPreferences.includes(preference)}
@@ -33,9 +41,9 @@ function Preferences({
             >
               {preference}
             </Checkbox>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }

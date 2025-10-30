@@ -15,10 +15,18 @@ function Features({ features, selectedFeatures = [], onFeatureChange }) {
 
   return (
     <div className="mb-4">
-      <h2 className="text-lg font-bold mb-2">Funcionalidades:</h2>
-      <ul>
+      <h2 className="text-lg font-bold mb-3 text-gray-800">Funcionalidades</h2>
+      <div className="space-y-2 max-h-64 overflow-y-auto pr-2">
         {features.map((feature, index) => (
-          <li key={index} className="mb-2">
+          <div 
+            key={index} 
+            className={`p-2 rounded-lg transition-colors cursor-pointer ${
+              currentFeatures.includes(feature)
+                ? 'bg-green-50 border-2 border-green-500'
+                : 'bg-gray-50 border-2 border-transparent hover:bg-green-50'
+            }`}
+            onClick={() => handleFeatureChange(feature)}
+          >
             <Checkbox
               value={feature}
               checked={currentFeatures.includes(feature)}
@@ -27,9 +35,9 @@ function Features({ features, selectedFeatures = [], onFeatureChange }) {
             >
               {feature}
             </Checkbox>
-          </li>
+          </div>
         ))}
-      </ul>
+      </div>
     </div>
   );
 }
